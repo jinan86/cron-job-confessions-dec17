@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write the one-line cron-job confession entry to /output/entry.txt."""
+"""Write the one-line cron-job confession entry to /output/entry.txt.
+
+Cron confession: five asterisks turned "once a month" into every minute.
+The apology itself is now on the same schedule: it repeats in 60 seconds.
+"""
 
 import os
 from pathlib import Path
@@ -19,6 +23,10 @@ def validate(entry: str) -> None:
         raise ValueError("entry must be a single line without tabs")
     if entry != entry.strip():
         raise ValueError("entry must not have surrounding whitespace")
+    if entry.count("*") != 5:
+        raise ValueError("entry must confess the five-asterisk crontab")
+    if "1,440" not in entry:
+        raise ValueError("entry must name the 1,440 extra runs")
 
 
 def main() -> None:
